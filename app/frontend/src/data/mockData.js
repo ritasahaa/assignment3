@@ -4,13 +4,13 @@ export const navLinks = [
   { label: 'About Us', href: '#about' },
 ];
 
-export const heroFeatures = ['Lowest Price', 'Free Cancellation', 'Zero Commission', 'Verified Drivers'];
+// export const heroFeatures = ['Lowest Price', 'Free Cancellation', 'Zero Commission', 'Verified Drivers'];
 
 export const stats = [
-  { value: 10, suffix: 'k+', label: 'Active Travelers' },
-  { value: 5, suffix: 'k+', label: 'Verified Drivers' },
-  { value: 100, suffix: '+', label: 'Cities Covered' },
-  { value: 4.9, suffix: '', label: 'User Rating', decimal: true },
+  { value: 10, suffix: 'k+', label: 'Successful Rides' },
+  { value: 'Verified', label: 'Platform Trust' },
+  { value: 'Transparent', label: 'Full Earnings History' },
+  { value: 'Direct', label: 'No Middlemen' },
 ];
 
 export const traditionalCabsIssues = [

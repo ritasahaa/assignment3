@@ -5,12 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Smartphone } from 'lucide-react';
 import HeroSection from './HeroSection';
 import StatsStrip from './StatsStrip';
-import WhyPreferSection from './WhyPreferSection';
-import TravelSolutions from './TravelSolutions';
-import WhyAAVORide from './WhyAAVORide';
-import CitiesSection from './CitiesSection';
-import CTASection from './CTASection';
+import PartnersSection from './PartnersSection';
+import DriverPartnerSection from './DriverPartnerSection';
+import StepsSection from './StepsSection';
+// import WhyAAVORide from './WhyAAVORide';
+// import CitiesSection from './CitiesSection';
 import FAQSection from './FAQSection';
+import CTASection from './CTASection';
+import Footer from './Footer';
 import TestimonialsSection from './TestimonialsSection';
 
 const LandingPage = () => {
@@ -28,13 +30,16 @@ const LandingPage = () => {
     <main className="landing-shell overflow-x-hidden pb-24 md:pb-0">
       <HeroSection />
       <StatsStrip />
-      <WhyPreferSection />
-      <TravelSolutions />
-      <WhyAAVORide />
-      <CitiesSection />
+      <PartnersSection />
+      <DriverPartnerSection />
+      <StepsSection />
       <CTASection />
       <FAQSection />
-      <TestimonialsSection />
+      <Footer />
+      
+      {/* <WhyAAVORide /> */}
+      {/* <CitiesSection /> */}
+      {/* <TestimonialsSection /> */}
 
       {/* Mobile Sticky CTA */}
       <AnimatePresence>

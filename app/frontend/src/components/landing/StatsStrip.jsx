@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { Star, BadgeCheck, BarChart2, User } from 'lucide-react';
 import { stats } from '../../data/mockData';
 
 const CountUp = ({ end, decimal = false, suffix = '' }) => {
@@ -31,14 +32,27 @@ const StatsStrip = () => {
       <div className="w-full border-t border-[#f1f1f1] bg-[#FFF1EF] py-8 md:py-11">
         <div className="mx-auto w-full max-w-[1268px] px-[clamp(20px,4.8vw,40px)] md:px-[clamp(28px,4.8vw,48px)]">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="glass-panel-soft flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-1 max-md:h-[148px] max-md:w-full max-md:rounded-[32px] max-md:p-6 md:rounded-[28px] md:px-7 md:py-7">
-                <p className="text-[28px] font-extrabold leading-none tracking-[-0.05em] text-[#FF3E1D] sm:text-[32px] md:text-[42px]">
-                  <CountUp end={stat.value} decimal={stat.decimal} suffix={stat.suffix} />
-                </p>
-                <p className="mt-2 text-[14px] font-medium leading-snug text-[#66605c] sm:text-[15px]">{stat.label}</p>
-              </div>
-            ))}
+            {stats.map((stat, idx) => {
+              const icons = [Star, BadgeCheck, BarChart2, User];
+              const Icon = icons[idx] || Star;
+              return (
+                <div key={stat.label} className="glass-panel-soft flex items-center gap-4 transition-all duration-300 hover:-translate-y-1 max-md:h-[148px] max-md:w-full max-md:rounded-[32px] max-md:p-6 md:rounded-[28px] md:px-7 md:py-7">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#FF3E1D] shadow-[0_6px_14px_rgba(31,27,24,0.06)]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-[16px] font-normal leading-[24px] tracking-[0px] align-middle text-[#201d1b]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                      {typeof stat.value === 'number' ? (
+                        <CountUp end={stat.value} decimal={stat.decimal} suffix={stat.suffix} />
+                      ) : (
+                        <span>{stat.value}{stat.suffix || ''}</span>
+                      )}
+                    </p>
+                    <p className="mt-1 text-[16px] font-normal leading-[24px] tracking-[0px] text-[#66605c]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>{stat.label}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
